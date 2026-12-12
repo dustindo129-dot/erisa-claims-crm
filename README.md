@@ -1,5 +1,7 @@
 # ERISA Recovery — Mini Claims CRM
 
+[![CI](https://github.com/dustindo129-dot/erisa-claims-crm/actions/workflows/ci.yml/badge.svg)](https://github.com/dustindo129-dot/erisa-claims-crm/actions/workflows/ci.yml)
+
 A small claims CRM for ERISA Recovery's analysts: sign in, import the weekly
 hospital files, work a prioritized queue, open a claim to see its full history
 and payments, log and correct work, move a claim through its lifecycle, and
@@ -97,8 +99,12 @@ pytest
 ```
 
 Covers data cleaning, claim versioning and payment de-duplication, the appeal
-deadline and paid/outstanding derivations, work-queue ordering, auth, and the
-AI prompt-injection fallback.
+deadline and paid/outstanding derivations, work-queue ordering, auth, the AI
+prompt-injection fallback, and the live OpenAI-compatible path (via a mock
+server, so the `source: "llm"` branch is exercised without downloading a model).
+
+CI runs the backend tests and the frontend type-check/build on every push via
+[GitHub Actions](.github/workflows/ci.yml).
 
 ---
 
