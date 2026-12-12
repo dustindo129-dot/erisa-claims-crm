@@ -23,6 +23,7 @@ def complete(system_prompt: str, user_prompt: str) -> str | None:
             base_url=settings.llm_base_url,
             api_key=settings.llm_api_key or "not-needed",
             timeout=settings.llm_timeout_seconds,
+            max_retries=0,  # fail fast to the deterministic fallback
         )
         resp = client.chat.completions.create(
             model=settings.llm_model,
